@@ -1,9 +1,9 @@
 import { useCallback, useEffect } from "react";
 import {
-  type SavePatternRequest,
   deletePattern,
   listBuiltinPatterns,
   listSavedPatterns,
+  type SavePatternRequest,
   savePattern,
 } from "@/lib/ipc/library";
 import { normalizeIpcError } from "@/lib/ipc/regex";

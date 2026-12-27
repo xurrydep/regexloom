@@ -14,7 +14,7 @@ pub struct SavedPattern {
     pub pattern: String,
     pub flags: String,
     pub sample_text: String,
-    pub engine: &'static str,
+    pub engine: String,
     pub description: String,
     pub created_at: String,
     pub updated_at: String,
@@ -84,7 +84,7 @@ pub fn insert_saved(
 ) -> Result<SavedPattern, AppError> {
     validate(request)?;
     let now = Utc::now().to_rfc3339();
-    let engine = default_engine().capabilities().id;
+    let engine = default_engine().capabilities().id.to_owned();
     connection.execute(
         "INSERT INTO saved_patterns \
          (name, category, pattern, flags, sample_text, engine, description, created_at, updated_at) \
@@ -132,8 +132,8 @@ mod tests {
 
     fn sample_request() -> SavePatternRequest {
         SavePatternRequest {
-            name: "Hex word",
-            category: "Custom",
+            name: "Hex word".to_owned(),
+            category: "Custom".to_owned(),
             pattern: r"\b[a-f0-9]{4}\b".to_owned(),
             flags: "i".to_owned(),
             sample_text: "dead beef".to_owned(),

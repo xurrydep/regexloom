@@ -1,7 +1,7 @@
 import { useRegexTesterStore } from "@/features/regex-tester/store";
-import { useAppStore } from "@/lib/store/appStore";
 import { useTranslation } from "@/lib/i18n";
-import { type BuiltinPattern, type SavedPattern } from "@/lib/ipc/library";
+import type { BuiltinPattern, SavedPattern } from "@/lib/ipc/library";
+import { useAppStore } from "@/lib/store/appStore";
 import { usePatternLibrary } from "../hooks/usePatternLibrary";
 import { categoriesOf, filterPatterns } from "../lib/filter";
 import { usePatternLibraryStore } from "../store";

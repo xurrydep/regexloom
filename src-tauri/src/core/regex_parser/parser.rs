@@ -1,6 +1,6 @@
 use regex::{Regex, RegexBuilder};
 
-use crate::core::regex_engine::{find_unsupported, EngineCapabilities, MAX_PATTERN_LEN};
+use crate::core::regex_engine::{find_unsupported, EngineCapabilities};
 
 use super::types::{ParseError, ParseNode, ParseRequest, ParseResult};
 
@@ -266,15 +266,15 @@ impl<'a> Parser<'a> {
         let quantifier = match self.peek() {
             Some(b'*') => {
                 self.pos += 1;
-                Some(("Zero or more", "0 or more times"))
+                Some(("Zero or more", "0 or more times".to_owned()))
             }
             Some(b'+') => {
                 self.pos += 1;
-                Some(("One or more", "1 or more times"))
+                Some(("One or more", "1 or more times".to_owned()))
             }
             Some(b'?') => {
                 self.pos += 1;
-                Some(("Zero or one", "0 or 1 times"))
+                Some(("Zero or one", "0 or 1 times".to_owned()))
             }
             Some(b'{') => Some(self.parse_counted_quantifier()?),
             _ => None,
@@ -580,8 +580,8 @@ impl<'a> Parser<'a> {
                     flags = ParseFlags {
                         extended: outer.extended || flag_text.contains('x'),
                     };
-                    label = "Scoped flags group";
-                    detail = format!("Flags ({flag_text}) apply inside this group");
+                    let flag_detail = format!("Flags ({flag_text}) apply inside this group");
+                    return self.finish_group(start, "Scoped flags group", flag_detail, flags);
                 }
             }
         }
