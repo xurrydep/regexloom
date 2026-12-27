@@ -1,16 +1,11 @@
-import { useTranslation, type TranslationKey } from "@/lib/i18n";
+import { type TranslationKey, useTranslation } from "@/lib/i18n";
 import type { EngineCapabilities, MatchInfo } from "@/lib/ipc/regex";
 import { useRegexTesterStore } from "../store";
 
 const MAX_VISIBLE_MATCHES = 50;
 
 type CapabilityKey =
-  | "lookaround"
-  | "backreferences"
-  | "atomicGroups"
-  | "conditional"
-  | "unicode"
-  | "redosSafe";
+  "lookaround" | "backreferences" | "atomicGroups" | "conditional" | "unicode" | "redosSafe";
 
 const CAPABILITY_LABELS: ReadonlyArray<{ key: CapabilityKey; label: TranslationKey }> = [
   { key: "unicode", label: "capUnicode" },
@@ -36,7 +31,9 @@ export function MatchDetails() {
         <h2 className="text-xs uppercase tracking-wider text-muted">{t("matchDetails")}</h2>
         {error && (
           <div className="rounded border border-border bg-elevated p-2 text-xs">
-            <p className="font-semibold text-text">{t("syntaxError")}: {error.code}</p>
+            <p className="font-semibold text-text">
+              {t("syntaxError")}: {error.code}
+            </p>
             <p className="mt-1 whitespace-pre-wrap text-muted">{error.message}</p>
             {error.feature && (
               <p className="mt-1 text-muted">
@@ -51,7 +48,10 @@ export function MatchDetails() {
             <div className="grid grid-cols-2 gap-2 text-xs">
               <Stat label={t("matches")} value={String(result.matchCount)} />
               <Stat label={t("elapsed")} value={`${result.elapsedMs} ms`} />
-              <Stat label={t("inputSize")} value={`${result.inputBytes} B / ${result.inputChars}`} />
+              <Stat
+                label={t("inputSize")}
+                value={`${result.inputBytes} B / ${result.inputChars}`}
+              />
               <Stat label={t("lines")} value={String(result.lineCount)} />
             </div>
             {result.truncated && (

@@ -41,9 +41,7 @@ pub fn find_unsupported(pattern: &str) -> Option<UnsupportedConstruct> {
             b'(' if !in_class && bytes.get(index + 1) == Some(&b'?') => {
                 let construct = match bytes.get(index + 2) {
                     Some(b'=') | Some(b'!') => Some("lookahead"),
-                    Some(b'<')
-                        if matches!(bytes.get(index + 3), Some(b'=') | Some(b'!')) =>
-                    {
+                    Some(b'<') if matches!(bytes.get(index + 3), Some(b'=') | Some(b'!')) => {
                         Some("lookbehind")
                     }
                     Some(b'>') => Some("atomic_groups"),
@@ -88,9 +86,15 @@ mod tests {
 
     #[test]
     fn detects_backreferences_atomic_and_conditional() {
-        assert_eq!(find_unsupported("(a)\\1").unwrap().feature, "backreferences");
+        assert_eq!(
+            find_unsupported("(a)\\1").unwrap().feature,
+            "backreferences"
+        );
         assert_eq!(find_unsupported("(?>a)").unwrap().feature, "atomic_groups");
-        assert_eq!(find_unsupported("(a)(?(1)b|c)").unwrap().feature, "conditional");
+        assert_eq!(
+            find_unsupported("(a)(?(1)b|c)").unwrap().feature,
+            "conditional"
+        );
     }
 
     #[test]

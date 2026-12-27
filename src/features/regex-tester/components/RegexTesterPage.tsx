@@ -1,4 +1,4 @@
-import { useTranslation, type TranslationKey } from "@/lib/i18n";
+import { type TranslationKey, useTranslation } from "@/lib/i18n";
 import { useRegexRunner } from "../hooks/useRegexRunner";
 import { useRegexTesterStore } from "../store";
 import { PreviewPane } from "./PreviewPane";

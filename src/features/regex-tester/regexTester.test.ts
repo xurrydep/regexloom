@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { normalizeIpcError, type MatchInfo } from "@/lib/ipc/regex";
+import { type MatchInfo, normalizeIpcError } from "@/lib/ipc/regex";
 import { buildHighlightSegments } from "./lib/highlight";
 import { useRegexTesterStore } from "./store";
 

@@ -198,11 +198,7 @@ mod tests {
     #[test]
     fn reports_matches_named_groups_and_line_column() {
         let result = RustRegexEngine
-            .test(&request(
-                r"(?P<word>\w+)=(\d+)",
-                "",
-                "alpha=1\nbeta=22",
-            ))
+            .test(&request(r"(?P<word>\w+)=(\d+)", "", "alpha=1\nbeta=22"))
             .expect("valid pattern");
         assert_eq!(result.match_count, 2);
         assert!(!result.truncated);
