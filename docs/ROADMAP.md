@@ -18,10 +18,10 @@ Phases are small, independently testable and reported after completion. No featu
 
 ## Phase 2 — Regex Tester + Engine
 
-- [ ] `RegexEngine` trait, Rust `regex` implementation, capability flags
-- [ ] Live matching, match highlighting, capture & named groups, flags
-- [ ] Timeouts, input caps, ReDoS-safe execution
-- [ ] Unit tests (Rust + Vitest)
+- [x] `RegexEngine` trait, Rust `regex` implementation, capability flags
+- [x] Live matching, match highlighting, capture & named groups, flags (`i`, `m`, `s`, `x`)
+- [x] Timeouts, input caps, ReDoS-safe execution, UTF-16 offsets, honest unsupported-syntax errors
+- [x] Unit tests (Rust + Vitest)
 
 ## Phase 3 — Regex Debugger & Pattern Library
 

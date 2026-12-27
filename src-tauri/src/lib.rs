@@ -1,4 +1,5 @@
 mod commands;
+mod core;
 mod db;
 mod error;
 mod state;
@@ -19,7 +20,11 @@ pub fn run() {
             app.manage(AppState::new(database));
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![commands::app_info])
+        .invoke_handler(tauri::generate_handler![
+            commands::app_info,
+            commands::regex_capabilities,
+            commands::regex_test
+        ])
         .run(tauri::generate_context!())
         .expect("error while running RegexStudio");
 }
