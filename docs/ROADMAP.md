@@ -1,0 +1,49 @@
+# Roadmap
+
+Phases are small, independently testable and reported after completion. No feature is marked complete until its tests pass.
+
+## Phase 0 — Architecture & folder structure (current)
+
+- [x] Folder layout, configs, capability manifest, CI templates
+- [x] Architecture, roadmap, engine matrix, security docs
+- [ ] Optional: create public GitHub repository
+
+## Phase 1 — Working base application
+
+- [ ] Minimal Tauri 2 window + React shell + three-pane resizable layout
+- [ ] Dark/light theme tokens, TR/EN i18n skeleton, command palette stub
+- [ ] Rust `AppError`, state setup, SQLite migration skeleton
+- [ ] CI green on ubuntu/windows/macos
+
+## Phase 2 — Regex Tester + Engine
+
+- [ ] `RegexEngine` trait, Rust `regex` implementation, capability flags
+- [ ] Live matching, match highlighting, capture & named groups, flags
+- [ ] Timeouts, input caps, ReDoS-safe execution
+- [ ] Unit tests (Rust + Vitest)
+
+## Phase 3 — Regex Debugger & Pattern Library
+
+- [ ] Parser/explanation tree, error position, match steps
+- [ ] Built-in pattern categories + custom saved patterns (SQLite)
+
+## Phase 4 — Text Diff & Text Tools
+
+- [ ] Line/word/char diff, side-by-side & inline, unified export
+- [ ] Base64, URL, HTML entities, Unicode, case, sort, dedupe, counters, SHA-256, hex viewer
+
+## Phase 5 — JSON & XML Tools
+
+- [ ] Format/minify/tree/path/diff/CSV conversion
+- [ ] XML format/minify/tree/XPath/JSON conversion
+- [ ] Large-file streaming view
+
+## Phase 6 — Log Analyzer & Batch Replace
+
+- [ ] TXT/LOG/JSONL/CSV/web server formats, custom parser, filters, charts, export
+- [ ] Multi-file regex replace with mandatory preview, change count, backup & restore
+
+## Phase 7 — History, Settings, E2E & Release
+
+- [ ] SQLite history/collections/favorites, shortcuts, settings
+- [ ] Playwright E2E, cargo-deny, multi-platform release workflow

@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# Phase 0: architecture and configuration validation only.
+# Frontend and Rust build/test jobs are enabled in Phase 1 when source code lands.
+jobs:
+  config-validation:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate JSON configuration files
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          files = [
+              "package.json", "tsconfig.json", "tsconfig.node.json", "biome.json",
+              "src-tauri/tauri.conf.json", "src-tauri/capabilities/default.json",
+          ]
+          for name in files:
+              json.loads(Path(name).read_text(encoding="utf-8"))
+              print("OK", name)
+          PY
+      - name: Validate Cargo manifest
+        run: |
+          python - <<'PY'
+          import tomllib
+          from pathlib import Path
+          with Path("src-tauri/Cargo.toml").open("rb") as f:
+              data = tomllib.load(f)
+          assert data["package"]["name"] == "regexstudio"
+          print("OK src-tauri/Cargo.toml")
+          PY
