@@ -669,8 +669,11 @@ mod tests {
     #[test]
     fn handles_alternation_flags() {
         let parsed = parse_pattern(r"^([a-z]+|foo)$", "i").expect("valid pattern");
-        assert_eq!(parsed.root.children[0].kind, "sequence");
-        let group = &parsed.root.children[0].children[1];
+        // Root has one child: the sequence node
+        let sequence = &parsed.root.children[0];
+        assert_eq!(sequence.kind, "sequence");
+        // The sequence contains a group with alternation inside
+        let group = &sequence.children[0];
         assert_eq!(group.kind, "group");
         assert_eq!(group.children.len(), 2);
         // First child is the alternation inside the group
