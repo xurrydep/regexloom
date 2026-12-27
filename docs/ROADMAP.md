@@ -2,11 +2,11 @@
 
 Phases are small, independently testable and reported after completion. No feature is marked complete until its tests pass.
 
-## Phase 0 — Architecture & folder structure (current)
+## Phase 0 — Architecture & folder structure
 
 - [x] Folder layout, configs, capability manifest, CI templates
 - [x] Architecture, roadmap, engine matrix, security docs
-- [ ] Optional: create public GitHub repository
+- [x] Public GitHub repository published
 
 ## Phase 1 — Working base application
 
