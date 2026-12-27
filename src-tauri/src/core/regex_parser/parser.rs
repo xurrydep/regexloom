@@ -670,7 +670,11 @@ mod tests {
     fn handles_alternation_flags() {
         let parsed = parse_pattern(r"^([a-z]+|foo)$", "i").expect("valid pattern");
         assert_eq!(parsed.root.children[0].kind, "sequence");
-        let alt = &parsed.root.children[0].children[1];
+        let group = &parsed.root.children[0].children[1];
+        assert_eq!(group.kind, "group");
+        assert_eq!(group.children.len(), 2);
+        // First child is the alternation inside the group
+        let alt = &group.children[0];
         assert_eq!(alt.kind, "alternation");
         assert_eq!(alt.children.len(), 2);
     }
