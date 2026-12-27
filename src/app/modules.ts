@@ -1,3 +1,5 @@
+import type { TranslationKey } from "@/lib/i18n";
+
 export type ModuleKey =
   | "regex-tester"
   | "regex-debugger"
@@ -13,7 +15,7 @@ export type ModuleKey =
 
 export interface ModuleDescriptor {
   key: ModuleKey;
-  labelKey: string;
+  labelKey: TranslationKey;
 }
 
 export const MODULES: readonly ModuleDescriptor[] = [
