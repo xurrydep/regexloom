@@ -5,15 +5,6 @@ use thiserror::Error;
 pub enum AppError {
     #[error("database error: {0}")]
     Database(#[from] rusqlite::Error),
-
-    #[error("invalid path: {0}")]
-    InvalidPath(String),
-
-    #[error("operation timed out")]
-    Timeout,
-
-    #[error("{0}")]
-    Message(String),
 }
 
 impl Serialize for AppError {
@@ -24,14 +15,8 @@ impl Serialize for AppError {
             message: String,
         }
 
-        let code = match self {
-            AppError::Database(_) => "DATABASE",
-            AppError::InvalidPath(_) => "INVALID_PATH",
-            AppError::Timeout => "TIMEOUT",
-            AppError::Message(_) => "MESSAGE",
-        };
         Payload {
-            code,
+            code: "DATABASE",
             message: self.to_string(),
         }
         .serialize(serializer)

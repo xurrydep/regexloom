@@ -9,7 +9,6 @@
       "vite.config.ts",
       "package.json",
       "tsconfig.json",
-      "tsconfig.node.json",
       "src-tauri/tauri.conf.json",
       "src-tauri/capabilities/default.json"
     ]

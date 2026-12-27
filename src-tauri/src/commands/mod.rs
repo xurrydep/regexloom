@@ -12,7 +12,10 @@ pub struct AppInfo {
 }
 
 #[tauri::command]
-pub fn app_info(_state: State<'_, AppState>) -> Result<AppInfo, AppError> {
+pub fn app_info(state: State<'_, AppState>) -> Result<AppInfo, AppError> {
+    let db = state.db.lock().expect("database lock poisoned");
+    let _: i32 = db.query_row("SELECT 1", [], |row| row.get(0))?;
+
     Ok(AppInfo {
         version: env!("CARGO_PKG_VERSION"),
         offline: true,

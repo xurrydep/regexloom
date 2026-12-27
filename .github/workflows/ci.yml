@@ -22,7 +22,7 @@ jobs:
           import json
           from pathlib import Path
           files = [
-              "package.json", "tsconfig.json", "tsconfig.node.json", "biome.json",
+              "package.json", "tsconfig.json", "biome.json",
               "src-tauri/tauri.conf.json", "src-tauri/capabilities/default.json",
           ]
           for name in files:
