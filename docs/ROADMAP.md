@@ -10,10 +10,11 @@ Phases are small, independently testable and reported after completion. No featu
 
 ## Phase 1 — Working base application
 
-- [ ] Minimal Tauri 2 window + React shell + three-pane resizable layout
-- [ ] Dark/light theme tokens, TR/EN i18n skeleton, command palette stub
-- [ ] Rust `AppError`, state setup, SQLite migration skeleton
-- [ ] CI green on ubuntu/windows/macos
+- [x] Minimal Tauri 2 window config + React shell + three-pane resizable layout
+- [x] Dark/light theme tokens, TR/EN i18n dictionary, typed IPC client, Zustand store
+- [x] Rust `AppError`, `AppState`, SQLite schema skeleton, `app_info` command, Rust tests
+- [ ] CI green on ubuntu/windows/macos (verification in progress)
+- [ ] Command palette & keyboard shortcuts (deferred to Phase 7)
 
 ## Phase 2 — Regex Tester + Engine
 
