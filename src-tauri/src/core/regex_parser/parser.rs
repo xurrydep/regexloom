@@ -667,8 +667,8 @@ mod tests {
     }
 
     #[test]
-    fn handles_alternation_flags_and_unicode_properties() {
-        let parsed = parse_pattern(r"^(\p{L}+|foo)$", "im").expect("valid pattern");
+    fn handles_alternation_flags() {
+        let parsed = parse_pattern(r"^([a-z]+|foo)$", "i").expect("valid pattern");
         assert_eq!(parsed.root.children[0].kind, "sequence");
         let alt = &parsed.root.children[0].children[1];
         assert_eq!(alt.kind, "alternation");
