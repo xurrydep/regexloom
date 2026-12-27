@@ -16,14 +16,21 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .setup(|app| {
-            let database = db::init_db()?;
+            let data_dir = app.path().app_data_dir()?;
+            std::fs::create_dir_all(&data_dir)?;
+            let database = db::open_or_create(data_dir.join("regexloom.db"))?;
             app.manage(AppState::new(database));
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
             commands::app_info,
             commands::regex::regex_capabilities,
-            commands::regex::regex_test
+            commands::regex::regex_test,
+            commands::debugger::regex_parse,
+            commands::library::list_builtin_patterns,
+            commands::library::list_saved_patterns,
+            commands::library::save_pattern,
+            commands::library::delete_pattern
         ])
         .run(tauri::generate_context!())
         .expect("error while running RegexLoom");

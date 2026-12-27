@@ -25,8 +25,8 @@ Phases are small, independently testable and reported after completion. No featu
 
 ## Phase 3 — Regex Debugger & Pattern Library
 
-- [ ] Parser/explanation tree, error position, match steps
-- [ ] Built-in pattern categories + custom saved patterns (SQLite)
+- [x] Parser/explanation tree, exact error position, actual match/capture steps
+- [x] Built-in pattern categories + custom saved patterns (persistent SQLite in OS app data)
 
 ## Phase 4 — Text Diff & Text Tools
 

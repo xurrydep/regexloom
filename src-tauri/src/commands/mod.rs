@@ -1,3 +1,5 @@
+pub mod debugger;
+pub mod library;
 pub mod regex;
 
 use serde::Serialize;

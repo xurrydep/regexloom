@@ -1,10 +1,16 @@
+import { PatternLibraryDetails, PatternLibraryPage } from "@/features/pattern-library";
+import { MatchStepsPanel, RegexDebuggerPage } from "@/features/regex-debugger";
 import { MatchDetails, RegexTesterPage } from "@/features/regex-tester";
 import { useTranslation } from "@/lib/i18n";
 import { useAppStore } from "@/lib/store/appStore";
 import type { ModuleKey } from "./modules";
 import { MODULES } from "./modules";
 
-const IMPLEMENTED_MODULES: ReadonlySet<ModuleKey> = new Set(["regex-tester"]);
+const IMPLEMENTED_MODULES: ReadonlySet<ModuleKey> = new Set([
+  "regex-tester",
+  "regex-debugger",
+  "pattern-library",
+]);
 
 export function Shell() {
   const { t, setLanguage } = useTranslation();
@@ -77,9 +83,10 @@ export function Shell() {
         <ResizeHandle onResize={(delta) => setPanelSize("left", panelSizes.left + delta)} />
 
         <main className="min-w-0 flex-1 overflow-y-auto p-6">
-          {ready ? (
-            <RegexTesterPage />
-          ) : (
+          {activeModule === "regex-tester" && <RegexTesterPage />}
+          {activeModule === "regex-debugger" && <RegexDebuggerPage />}
+          {activeModule === "pattern-library" && <PatternLibraryPage />}
+          {!ready && (
             <>
               <h1 className="text-xl font-semibold">
                 {selected ? t(selected.labelKey) : t("workspace")}
@@ -95,9 +102,10 @@ export function Shell() {
           style={{ width: panelSizes.right }}
           className="shrink-0 overflow-y-auto border-l border-border p-3"
         >
-          {ready ? (
-            <MatchDetails />
-          ) : (
+          {activeModule === "regex-tester" && <MatchDetails />}
+          {activeModule === "regex-debugger" && <MatchStepsPanel />}
+          {activeModule === "pattern-library" && <PatternLibraryDetails />}
+          {!ready && (
             <>
               <p className="mb-2 text-xs uppercase tracking-wider text-muted">{t("details")}</p>
               <p className="text-sm text-muted">{t("detailsPlaceholder")}</p>

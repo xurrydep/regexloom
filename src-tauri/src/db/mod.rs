@@ -1,5 +1,8 @@
-use crate::error::AppError;
+use std::path::Path;
+
 use rusqlite::Connection;
+
+use crate::error::AppError;
 
 const SCHEMA: &str = r#"
 CREATE TABLE IF NOT EXISTS history_items (
@@ -47,11 +50,22 @@ CREATE TABLE IF NOT EXISTS app_settings (
 );
 "#;
 
-/// Initialise the local database schema. Phase 1 uses an in-memory database;
-/// persistent OS application-data storage is introduced with the History phase.
-pub fn init_db() -> Result<Connection, AppError> {
-    let connection = Connection::open_in_memory()?;
+pub fn init_schema(connection: &Connection) -> Result<(), AppError> {
+    connection.execute_batch("PRAGMA foreign_keys = ON;")?;
     connection.execute_batch(SCHEMA)?;
+    Ok(())
+}
+
+pub fn open_or_create(path: impl AsRef<Path>) -> Result<Connection, AppError> {
+    let connection = Connection::open(path)?;
+    init_schema(&connection)?;
+    Ok(connection)
+}
+
+#[cfg(test)]
+pub fn open_in_memory() -> Result<Connection, AppError> {
+    let connection = Connection::open_in_memory()?;
+    init_schema(&connection)?;
     Ok(connection)
 }
 
@@ -61,7 +75,7 @@ mod tests {
 
     #[test]
     fn schema_creates_tables_and_allows_insert() {
-        let db = init_db().expect("init_db");
+        let db = open_in_memory().expect("init_db");
         db.execute(
             "INSERT INTO app_settings (key, value_json) VALUES (?1, ?2)",
             ("theme", "\"dark\""),

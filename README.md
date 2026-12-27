@@ -1,6 +1,6 @@
 # RegexLoom
 
-> **Status: Phase 2 — Regex Tester + Engine implemented.** Other modules are planned. See [ROADMAP.md](docs/ROADMAP.md).
+> **Status: Phase 3 — Regex Tester, Debugger & Pattern Library implemented.** Other modules are planned. See [ROADMAP.md](docs/ROADMAP.md).
 
 **Offline, local-first text processing and Regex development laboratory** built with Tauri 2, Rust, React, TypeScript and Vite.
 
@@ -19,14 +19,14 @@ RegexLoom is designed for developers, sysadmins and data analysts who need a pro
 | # | Module | Status |
 | --- | --- | --- |
 | 1 | Regex Tester | Implemented |
-| 2 | Regex Debugger | Planned |
+| 2 | Regex Debugger | Implemented |
 | 3 | Text Diff | Planned |
 | 4 | JSON Formatter / Tree / Path / CSV conversion | Planned |
 | 5 | XML Formatter / Tree / XPath / JSON conversion | Planned |
 | 6 | Log Analyzer | Planned |
 | 7 | Batch Replace | Planned |
 | 8 | Text Tools | Planned |
-| 9 | Pattern Library | Planned |
+| 9 | Pattern Library | Implemented |
 | 10 | History & Collections (SQLite) | Planned |
 | 11 | Settings (TR/EN, dark/light, shortcuts) | Planned |
 

@@ -1,0 +1,9 @@
+mod parser;
+mod types;
+
+pub use types::{ParseError, ParseNode, ParseRequest, ParseResult};
+pub(crate) use types::ParseErrorDetails;
+
+pub fn parse_pattern(request: &ParseRequest) -> Result<ParseResult, ParseError> {
+    parser::parse(request)
+}
