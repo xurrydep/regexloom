@@ -1,15 +1,23 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.0.0/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
   "files": {
     "ignoreUnknown": false,
-    "includes": ["**", "!package-lock.json", "!dist/**", "!src-tauri/target/**", "!src-tauri/gen/**"]
+    "includes": [
+      "src/**/*.ts",
+      "src/**/*.tsx",
+      "vite.config.ts",
+      "package.json",
+      "tsconfig.json",
+      "tsconfig.node.json",
+      "src-tauri/tauri.conf.json",
+      "src-tauri/capabilities/default.json"
+    ]
   },
   "formatter": { "enabled": true, "indentStyle": "space", "indentWidth": 2, "lineWidth": 100 },
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true,
       "suspicious": { "noExplicitAny": "error" },
       "style": { "useImportType": "error" }
     }

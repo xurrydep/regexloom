@@ -1,5 +1,5 @@
-use rusqlite::Connection;
 use crate::error::AppError;
+use rusqlite::Connection;
 
 const SCHEMA: &str = r#"
 CREATE TABLE IF NOT EXISTS history_items (
