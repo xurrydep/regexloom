@@ -165,10 +165,11 @@ impl RegexEngine for RustRegexEngine {
             });
         }
 
+        let match_count = matches.len();
         Ok(RegexTestResult {
             engine: caps.id,
             matches,
-            match_count: matches.len(),
+            match_count,
             truncated,
             elapsed_ms: started.elapsed().as_millis(),
             input_bytes: input.len(),
