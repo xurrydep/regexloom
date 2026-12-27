@@ -1,14 +1,14 @@
 [package]
-name = "regexstudio"
+name = "patternloom"
 version = "0.1.0"
 description = "Offline local-first text processing and Regex laboratory"
-authors = ["RegexStudio contributors"]
+authors = ["PatternLoom contributors"]
 edition = "2021"
 rust-version = "1.82"
 license = "MIT"
 
 [lib]
-name = "regexstudio_lib"
+name = "patternloom_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]

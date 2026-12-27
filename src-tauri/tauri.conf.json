@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "RegexStudio",
+  "productName": "PatternLoom",
   "version": "0.1.0",
-  "identifier": "dev.regexstudio.app",
+  "identifier": "dev.patternloom.app",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://127.0.0.1:1420",
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "RegexStudio",
+        "title": "PatternLoom",
         "width": 1440,
         "height": 900,
         "minWidth": 960,
@@ -30,7 +30,7 @@
     "active": true,
     "targets": "all",
     "category": "DeveloperTool",
-    "shortDescription": "Offline Regex and text processing laboratory",
+    "shortDescription": "Offline regex and text processing laboratory",
     "longDescription": "Local-first desktop workstation for regex testing, debugging, diffing, JSON/XML inspection and log analysis."
   }
 }

@@ -1,10 +1,10 @@
-# RegexStudio
+# PatternLoom
 
-> **Status: Architecture & folder structure phase.** Application modules are not implemented yet. See [ROADMAP.md](docs/ROADMAP.md).
+> **Status: Phase 2 — Regex Tester + Engine implemented.** Other modules are planned. See [ROADMAP.md](docs/ROADMAP.md).
 
 **Offline, local-first text processing and Regex development laboratory** built with Tauri 2, Rust, React, TypeScript and Vite.
 
-RegexStudio is designed for developers, sysadmins and data analysts who need a professional workstation for regex testing and debugging, text diffing, JSON/XML inspection, log analysis, batch replacement and everyday text utilities. **Everything runs locally.** No API, cloud service, account, telemetry or paid dependency.
+PatternLoom is designed for developers, sysadmins and data analysts who need a professional workstation for regex testing and debugging, text diffing, JSON/XML inspection, log analysis, batch replacement and everyday text utilities. **Everything runs locally.** No API, cloud service, account, telemetry or paid dependency.
 
 ## Design principles
 
@@ -18,7 +18,7 @@ RegexStudio is designed for developers, sysadmins and data analysts who need a p
 
 | # | Module | Status |
 | --- | --- | --- |
-| 1 | Regex Tester | Planned |
+| 1 | Regex Tester | Implemented |
 | 2 | Regex Debugger | Planned |
 | 3 | Text Diff | Planned |
 | 4 | JSON Formatter / Tree / Path / CSV conversion | Planned |
@@ -33,7 +33,7 @@ RegexStudio is designed for developers, sysadmins and data analysts who need a p
 ## Repository layout
 
 ```text
-regexstudio/
+patternloom/
 ├── src/                         # React + TypeScript frontend
 │   ├── app/                     # App shell, navigation, command palette
 │   ├── components/ui/           # Shared design-system primitives
@@ -106,7 +106,7 @@ Tests and builds run in isolated GitHub Actions runners — see `.github/workflo
 ## Security & privacy
 
 - No network capability in `src-tauri/capabilities/default.json`; file access is scoped to explicitly selected paths.
-- Regex execution is bounded by worker-thread timeouts and input limits to mitigate ReDoS.
+- Regex execution uses the linear-time Rust `regex` engine with pattern/input caps, match limits and time checks; heavy operations move to background threads in later phases.
 - File modifications use atomic writes and backups.
 - No telemetry, analytics or error-reporting services.
 

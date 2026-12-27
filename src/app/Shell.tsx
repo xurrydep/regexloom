@@ -21,7 +21,7 @@ export function Shell() {
   return (
     <div className="flex h-screen flex-col bg-surface text-text" data-theme={theme}>
       <header className="flex h-11 items-center justify-between border-b border-border px-4 text-sm">
-        <span className="font-semibold tracking-wide">RegexStudio</span>
+        <span className="font-semibold tracking-wide">PatternLoom</span>
         <div className="flex items-center gap-3">
           <button
             type="button"

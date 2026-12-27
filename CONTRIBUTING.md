@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for your interest in RegexStudio.
+Thank you for your interest in PatternLoom.
 
 ## Ground rules
 
