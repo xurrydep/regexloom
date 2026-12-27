@@ -70,7 +70,9 @@ export function Shell() {
         <ResizeHandle onResize={(delta) => setPanelSize("left", panelSizes.left + delta)} />
 
         <main className="min-w-0 flex-1 p-6">
-          <h1 className="text-xl font-semibold">{selected ? t(selected.labelKey) : t("workspace")}</h1>
+          <h1 className="text-xl font-semibold">
+            {selected ? t(selected.labelKey) : t("workspace")}
+          </h1>
           <p className="mt-2 max-w-xl text-sm text-muted">{t("phase0Notice")}</p>
         </main>
 
