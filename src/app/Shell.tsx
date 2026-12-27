@@ -1,5 +1,5 @@
-import { useAppStore } from "@/lib/store/appStore";
 import { useTranslation } from "@/lib/i18n";
+import { useAppStore } from "@/lib/store/appStore";
 import { MODULES } from "./modules";
 
 export function Shell() {
@@ -18,10 +18,18 @@ export function Shell() {
       <header className="flex h-11 items-center justify-between border-b border-border px-4 text-sm">
         <span className="font-semibold tracking-wide">RegexStudio</span>
         <div className="flex items-center gap-3">
-          <button type="button" onClick={() => setLanguage("en")} className="text-muted hover:text-text">
+          <button
+            type="button"
+            onClick={() => setLanguage("en")}
+            className="text-muted hover:text-text"
+          >
             EN
           </button>
-          <button type="button" onClick={() => setLanguage("tr")} className="text-muted hover:text-text">
+          <button
+            type="button"
+            onClick={() => setLanguage("tr")}
+            className="text-muted hover:text-text"
+          >
             TR
           </button>
           <button
@@ -35,7 +43,10 @@ export function Shell() {
       </header>
 
       <div className="flex min-h-0 flex-1">
-        <aside style={{ width: panelSizes.left }} className="shrink-0 overflow-y-auto border-r border-border p-3">
+        <aside
+          style={{ width: panelSizes.left }}
+          className="shrink-0 overflow-y-auto border-r border-border p-3"
+        >
           <p className="mb-2 text-xs uppercase tracking-wider text-muted">{t("modules")}</p>
           <nav className="flex flex-col gap-1">
             {MODULES.map((module) => (
@@ -44,7 +55,9 @@ export function Shell() {
                 type="button"
                 onClick={() => setActiveModule(module.key)}
                 className={`flex items-center justify-between rounded px-2 py-1.5 text-left text-sm ${
-                  activeModule === module.key ? "bg-elevated text-text" : "text-muted hover:bg-elevated/60"
+                  activeModule === module.key
+                    ? "bg-elevated text-text"
+                    : "text-muted hover:bg-elevated/60"
                 }`}
               >
                 <span>{t(module.labelKey)}</span>
@@ -63,7 +76,10 @@ export function Shell() {
 
         <ResizeHandle onResize={(delta) => setPanelSize("right", panelSizes.right - delta)} />
 
-        <aside style={{ width: panelSizes.right }} className="shrink-0 overflow-y-auto border-l border-border p-3">
+        <aside
+          style={{ width: panelSizes.right }}
+          className="shrink-0 overflow-y-auto border-l border-border p-3"
+        >
           <p className="mb-2 text-xs uppercase tracking-wider text-muted">{t("details")}</p>
           <p className="text-sm text-muted">{t("detailsPlaceholder")}</p>
         </aside>
@@ -74,9 +90,7 @@ export function Shell() {
 
 function ResizeHandle({ onResize }: { onResize: (delta: number) => void }) {
   return (
-    <div
-      role="separator"
-      aria-orientation="vertical"
+    <hr
       onPointerDown={(event) => {
         const startX = event.clientX;
         const move = (moveEvent: PointerEvent) => onResize(moveEvent.clientX - startX);
@@ -87,7 +101,7 @@ function ResizeHandle({ onResize }: { onResize: (delta: number) => void }) {
         window.addEventListener("pointermove", move);
         window.addEventListener("pointerup", stop);
       }}
-      className="w-1 cursor-col-resize bg-border hover:bg-accent"
+      className="w-1 cursor-col-resize border-0 bg-border hover:bg-accent"
     />
   );
 }

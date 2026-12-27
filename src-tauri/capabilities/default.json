@@ -3,9 +3,5 @@
   "identifier": "default",
   "description": "Least-privilege capability: core window commands and user-selected file dialogs only. No filesystem plugin or network access is granted to the WebView.",
   "windows": ["main"],
-  "permissions": [
-    "core:default",
-    "dialog:allow-open",
-    "dialog:allow-save"
-  ]
+  "permissions": ["core:default", "dialog:allow-open", "dialog:allow-save"]
 }

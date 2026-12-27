@@ -3,7 +3,11 @@ import { useAppStore } from "./appStore";
 
 describe("appStore", () => {
   beforeEach(() => {
-    useAppStore.setState({ theme: "dark", activeModule: "regex-tester", panelSizes: { left: 240, right: 300 } });
+    useAppStore.setState({
+      theme: "dark",
+      activeModule: "regex-tester",
+      panelSizes: { left: 240, right: 300 },
+    });
   });
 
   it("clamps panel widths to allowed bounds", () => {
