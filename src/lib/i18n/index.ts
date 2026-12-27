@@ -77,6 +77,8 @@ export const en = {
   delete: "Delete",
   noPatterns: "No patterns match this filter.",
   saveForm: "Save custom pattern",
+  name: "Name",
+  category: "Category",
   description: "Description",
   savePattern: "Save pattern",
 } as const;
@@ -159,6 +161,8 @@ const tr: Record<TranslationKey, string> = {
   delete: "Sil",
   noPatterns: "Bu filtreye uyan desen yok.",
   saveForm: "Özel desen kaydet",
+  name: "Ad",
+  category: "Kategori",
   description: "Açıklama",
   savePattern: "Deseni kaydet",
 };
