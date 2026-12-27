@@ -20,9 +20,7 @@ export function RegexDebuggerPage() {
 
   const flat = parseResult ? flattenTree(parseResult.root) : [];
   const caret =
-    parseError?.position !== undefined
-      ? formatPatternCaret(pattern, parseError.position)
-      : null;
+    parseError?.position !== undefined ? formatPatternCaret(pattern, parseError.position) : null;
 
   return (
     <div className="flex h-full min-h-0 flex-col gap-4">
@@ -92,14 +90,15 @@ export function RegexDebuggerPage() {
               className="flex flex-col gap-0.5 border-b border-border/50 py-1 last:border-b-0"
             >
               <span className="font-mono text-text">
-                {node.label} <span className="text-muted">[{node.start}, {node.end})</span>
+                {node.label}{" "}
+                <span className="text-muted">
+                  [{node.start}, {node.end})
+                </span>
               </span>
               <span className="text-muted">{node.detail}</span>
             </li>
           ))}
-          {!parseResult && !parseError && (
-            <li className="text-muted">{t("detailsPlaceholder")}</li>
-          )}
+          {!parseResult && !parseError && <li className="text-muted">{t("detailsPlaceholder")}</li>}
         </ul>
       </section>
 

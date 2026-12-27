@@ -29,9 +29,7 @@ export function buildMatchSteps(result: RegexTestResult): MatchStep[] {
         key: `m-${match.index}-g-${group.index}`,
         matchIndex: match.index,
         kind: "group",
-        label: group.name
-          ? `Group ${group.index} (${group.name})`
-          : `Group ${group.index}`,
+        label: group.name ? `Group ${group.index} (${group.name})` : `Group ${group.index}`,
         start: group.span.start,
         end: group.span.end,
         text: group.span.text,

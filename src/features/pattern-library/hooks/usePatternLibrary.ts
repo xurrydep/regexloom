@@ -1,10 +1,10 @@
 import { useCallback, useEffect } from "react";
 import {
+  type SavePatternRequest,
   deletePattern,
   listBuiltinPatterns,
   listSavedPatterns,
   savePattern,
-  type SavePatternRequest,
 } from "@/lib/ipc/library";
 import { normalizeIpcError } from "@/lib/ipc/regex";
 import { usePatternLibraryStore } from "../store";
@@ -18,10 +18,7 @@ export function usePatternLibrary() {
   const refresh = useCallback(async () => {
     setLoading(true);
     try {
-      const [builtins, saved] = await Promise.all([
-        listBuiltinPatterns(),
-        listSavedPatterns(),
-      ]);
+      const [builtins, saved] = await Promise.all([listBuiltinPatterns(), listSavedPatterns()]);
       setBuiltins(builtins);
       setSaved(saved);
       setError(null);

@@ -457,7 +457,10 @@ impl<'a> Parser<'a> {
             'd' => Some(("Digit", "Matches a decimal digit")),
             'D' => Some(("Non-digit", "Matches anything except a decimal digit")),
             'w' => Some(("Word character", "Matches a Unicode word character")),
-            'W' => Some(("Non-word character", "Matches anything except a word character")),
+            'W' => Some((
+                "Non-word character",
+                "Matches anything except a word character",
+            )),
             's' => Some(("Whitespace", "Matches a Unicode whitespace character")),
             'S' => Some(("Non-whitespace", "Matches anything except whitespace")),
             'b' => Some(("Word boundary", "\\b matches a word boundary")),
@@ -549,8 +552,10 @@ impl<'a> Parser<'a> {
                 }
                 _ => {
                     let flag_start = self.pos;
-                    while matches!(self.peek(), Some(b'i' | b'm' | b's' | b'U' | b'u' | b'x' | b'-'))
-                    {
+                    while matches!(
+                        self.peek(),
+                        Some(b'i' | b'm' | b's' | b'U' | b'u' | b'x' | b'-')
+                    ) {
                         self.pos += 1;
                     }
                     if self.pos == flag_start {

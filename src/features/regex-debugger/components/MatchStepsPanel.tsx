@@ -49,7 +49,9 @@ export function MatchStepsPanel() {
                   {step.label}
                 </span>
                 : {step.text || "∅"}
-                <span className="ml-1 text-muted">[{step.start}, {step.end})</span>
+                <span className="ml-1 text-muted">
+                  [{step.start}, {step.end})
+                </span>
               </li>
             ))}
           </ul>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { type ParseNode } from "@/lib/ipc/debugger";
-import { type MatchInfo, type RegexTestResult } from "@/lib/ipc/regex";
+import type { ParseNode } from "@/lib/ipc/debugger";
+import type { MatchInfo, RegexTestResult } from "@/lib/ipc/regex";
 import { buildMatchSteps } from "./lib/matchSteps";
 import { flattenTree, formatPatternCaret } from "./lib/tree";
 

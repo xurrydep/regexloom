@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { categoriesOf, type LibraryEntry, filterPatterns } from "./lib/filter";
+import { categoriesOf, filterPatterns, type LibraryEntry } from "./lib/filter";
 
 const entries: LibraryEntry[] = [
   {
     name: "Email",
     category: "Web",
-    pattern: r"[\w.+-]+@[\w-]+\.[\w.-]+",
+    pattern: String.raw`[\w.+-]+@[\w-]+\.[\w.-]+`,
     flags: "",
     description: "Practical email pattern",
     sampleText: "ada@example.com",
@@ -13,7 +13,7 @@ const entries: LibraryEntry[] = [
   {
     name: "IPv4",
     category: "Network",
-    pattern: r"\d+\.\d+\.\d+\.\d+",
+    pattern: String.raw`\d+\.\d+\.\d+\.\d+`,
     flags: "",
     description: "Dotted address",
     sampleText: "192.168.1.1",
@@ -21,7 +21,7 @@ const entries: LibraryEntry[] = [
   {
     name: "Log level",
     category: "Text & Logs",
-    pattern: r"\b(?:INFO|ERROR)\b",
+    pattern: String.raw`\b(?:INFO|ERROR)\b`,
     flags: "i",
     description: "Severity label",
     sampleText: "INFO ok",
