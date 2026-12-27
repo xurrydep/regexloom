@@ -26,5 +26,5 @@ pub fn run() {
             commands::regex::regex_test
         ])
         .run(tauri::generate_context!())
-        .expect("error while running PatternLoom");
+        .expect("error while running RegexLoom");
 }

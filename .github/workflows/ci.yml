@@ -36,7 +36,7 @@ jobs:
           from pathlib import Path
           with Path("src-tauri/Cargo.toml").open("rb") as f:
               data = tomllib.load(f)
-          assert data["package"]["name"] == "patternloom"
+          assert data["package"]["name"] == "regexloom"
           print("OK src-tauri/Cargo.toml")
           PY
 

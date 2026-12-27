@@ -1,10 +1,10 @@
-# PatternLoom
+# RegexLoom
 
 > **Status: Phase 2 — Regex Tester + Engine implemented.** Other modules are planned. See [ROADMAP.md](docs/ROADMAP.md).
 
 **Offline, local-first text processing and Regex development laboratory** built with Tauri 2, Rust, React, TypeScript and Vite.
 
-PatternLoom is designed for developers, sysadmins and data analysts who need a professional workstation for regex testing and debugging, text diffing, JSON/XML inspection, log analysis, batch replacement and everyday text utilities. **Everything runs locally.** No API, cloud service, account, telemetry or paid dependency.
+RegexLoom is designed for developers, sysadmins and data analysts who need a professional workstation for regex testing and debugging, text diffing, JSON/XML inspection, log analysis, batch replacement and everyday text utilities. **Everything runs locally.** No API, cloud service, account, telemetry or paid dependency.
 
 ## Design principles
 
@@ -33,7 +33,7 @@ PatternLoom is designed for developers, sysadmins and data analysts who need a p
 ## Repository layout
 
 ```text
-patternloom/
+regexloom/
 ├── src/                         # React + TypeScript frontend
 │   ├── app/                     # App shell, navigation, command palette
 │   ├── components/ui/           # Shared design-system primitives
