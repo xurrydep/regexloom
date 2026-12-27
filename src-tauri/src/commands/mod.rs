@@ -1,7 +1,5 @@
 pub mod regex;
 
-pub use regex::{regex_capabilities, regex_test};
-
 use serde::Serialize;
 use tauri::State;
 

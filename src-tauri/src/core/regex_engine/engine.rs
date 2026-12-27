@@ -1,7 +1,7 @@
 use std::collections::{BTreeSet, HashMap};
 use std::time::Instant;
 
-use regex::{CaptureLocations, Regex, RegexBuilder};
+use regex::{Regex, RegexBuilder};
 
 use super::capabilities::{EngineCapabilities, DEFAULT_MAX_MATCHES, HARD_MAX_MATCHES};
 use super::error::EngineError;
@@ -92,7 +92,7 @@ impl RegexEngine for RustRegexEngine {
         let group_count = capture_names.len().saturating_sub(1);
 
         let mut mapper = OffsetMapper::new(input);
-        let mut locations = CaptureLocations::new(&regex);
+        let mut locations = regex.capture_locations();
         let mut matches = Vec::new();
         let mut truncated = false;
 

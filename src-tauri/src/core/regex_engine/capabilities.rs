@@ -1,4 +1,4 @@
-use serde::{Deserialize, Serialize};
+use serde::Serialize;
 
 pub const MAX_PATTERN_LEN: usize = 4_096;
 pub const MAX_INPUT_BYTES: usize = 2_000_000;
@@ -7,7 +7,7 @@ pub const DEFAULT_MAX_MATCHES: usize = 1_000;
 pub const HARD_MAX_MATCHES: usize = 5_000;
 
 /// Capabilities are reported by the backend; the UI must never hard-code engine support.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct EngineCapabilities {
     pub id: &'static str,

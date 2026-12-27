@@ -7,5 +7,5 @@ mod types;
 
 pub use capabilities::EngineCapabilities;
 pub use engine::{default_engine, RegexEngine, RustRegexEngine};
-pub use error::{EngineError, EngineErrorDetails};
+pub use error::EngineError;
 pub use types::{GroupCapture, MatchInfo, RegexTestRequest, RegexTestResult, Span};

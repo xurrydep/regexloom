@@ -15,10 +15,10 @@ function match(index: number, start: number, end: number, text: string): MatchIn
 
 describe("buildHighlightSegments", () => {
   it("splits input around matches using UTF-16 offsets", () => {
-    const segments = buildHighlightSegments("a😀bc", [match(0, 2, 4, "bc")]);
+    const segments = buildHighlightSegments("a😀bc", [match(0, 3, 5, "bc")]);
     expect(segments).toEqual([
-      { start: 0, end: 2, text: "a😀", matchIndex: null },
-      { start: 2, end: 4, text: "bc", matchIndex: 0 },
+      { start: 0, end: 3, text: "a😀", matchIndex: null },
+      { start: 3, end: 5, text: "bc", matchIndex: 0 },
     ]);
     expect(segments.map((segment) => segment.text).join("")).toBe("a😀bc");
   });

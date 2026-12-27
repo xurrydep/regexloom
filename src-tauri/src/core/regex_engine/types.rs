@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-#[derive(Debug, Clone, Deserialize, Serialize)]
+#[derive(Debug, Clone, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct RegexTestRequest {
     pub pattern: String,
@@ -12,7 +12,7 @@ pub struct RegexTestRequest {
 }
 
 /// Offsets are UTF-16 code units so they map directly onto JavaScript string indices.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Span {
     pub start: usize,
@@ -20,7 +20,7 @@ pub struct Span {
     pub text: String,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct GroupCapture {
     pub index: usize,
@@ -28,7 +28,7 @@ pub struct GroupCapture {
     pub span: Option<Span>,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct MatchInfo {
     pub index: usize,
@@ -38,7 +38,7 @@ pub struct MatchInfo {
     pub groups: Vec<GroupCapture>,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct RegexTestResult {
     pub engine: &'static str,

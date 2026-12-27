@@ -22,8 +22,8 @@ pub fn run() {
         })
         .invoke_handler(tauri::generate_handler![
             commands::app_info,
-            commands::regex_capabilities,
-            commands::regex_test
+            commands::regex::regex_capabilities,
+            commands::regex::regex_test
         ])
         .run(tauri::generate_context!())
         .expect("error while running RegexStudio");
