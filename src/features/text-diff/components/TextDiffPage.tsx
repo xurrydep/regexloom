@@ -131,7 +131,10 @@ export function TextDiffPage() {
           ) : (
             <div className="overflow-auto">
               {result.rows.map((row, index) => (
-                <div key={index} className={`px-2 py-0.5 font-mono text-xs ${ROW_COLORS[row.kind]}`}>
+                <div
+                  key={index}
+                  className={`px-2 py-0.5 font-mono text-xs ${ROW_COLORS[row.kind]}`}
+                >
                   <span className="text-muted">{row.leftLine ?? " "}</span>{" "}
                   <span className="text-muted">{row.rightLine ?? " "}</span>{" "}
                   <span>{row.leftText}</span>

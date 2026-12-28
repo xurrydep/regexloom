@@ -168,7 +168,7 @@ fn build_value(value: &Value, path: &str) -> (JsonTreeNode, usize, usize) {
                 path: path.to_owned(),
                 depth,
             };
-            return (node, 1, depth);
+            (node, 1, depth)
         }
         Value::Bool(b) => {
             let node = JsonTreeNode {
@@ -178,7 +178,7 @@ fn build_value(value: &Value, path: &str) -> (JsonTreeNode, usize, usize) {
                 path: path.to_owned(),
                 depth,
             };
-            return (node, 1, depth);
+            (node, 1, depth)
         }
         Value::Number(n) => {
             let node = JsonTreeNode {
@@ -188,7 +188,7 @@ fn build_value(value: &Value, path: &str) -> (JsonTreeNode, usize, usize) {
                 path: path.to_owned(),
                 depth,
             };
-            return (node, 1, depth);
+            (node, 1, depth)
         }
         Value::String(s) => {
             let node = JsonTreeNode {
@@ -198,7 +198,7 @@ fn build_value(value: &Value, path: &str) -> (JsonTreeNode, usize, usize) {
                 path: path.to_owned(),
                 depth,
             };
-            return (node, 1, depth);
+            (node, 1, depth)
         }
         Value::Array(arr) => {
             let mut children = Vec::new();
@@ -224,7 +224,7 @@ fn build_value(value: &Value, path: &str) -> (JsonTreeNode, usize, usize) {
                 path: path.to_owned(),
                 depth,
             };
-            return (node, total, max_d);
+            (node, total, max_d)
         }
         Value::Object(obj) => {
             let mut children = Vec::new();
@@ -254,7 +254,7 @@ fn build_value(value: &Value, path: &str) -> (JsonTreeNode, usize, usize) {
                 path: path.to_owned(),
                 depth,
             };
-            return (node, total, max_d);
+            (node, total, max_d)
         }
     }
 }

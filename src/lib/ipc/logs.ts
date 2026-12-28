@@ -38,10 +38,7 @@ export function logParseFile(request: LogFileRequest): Promise<LogFileResult> {
   return invoke<LogFileResult>("log_parse_file", { request });
 }
 
-export function logFilter(
-  entries: LogEntry[],
-  request: LogFilterRequest,
-): Promise<LogEntry[]> {
+export function logFilter(entries: LogEntry[], request: LogFilterRequest): Promise<LogEntry[]> {
   return invoke<LogEntry[]>("log_filter", { entries, request });
 }
 

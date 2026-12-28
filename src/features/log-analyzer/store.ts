@@ -1,11 +1,5 @@
 import { create } from "zustand";
-import {
-  type LogEntry,
-  type LogLevel,
-  logFilter,
-  logParseFile,
-  logStats,
-} from "@/lib/ipc/logs";
+import { type LogEntry, type LogLevel, logFilter, logParseFile, logStats } from "@/lib/ipc/logs";
 import { type IpcError, normalizeIpcError } from "@/lib/ipc/regex";
 
 export type LevelFilter = "all" | LogLevel;

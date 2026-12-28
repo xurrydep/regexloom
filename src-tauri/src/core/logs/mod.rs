@@ -168,7 +168,7 @@ pub fn log_stats(entries: &[LogEntry]) -> LogStats {
     let mut by_level: std::collections::HashMap<LogLevel, usize> = std::collections::HashMap::new();
 
     for entry in entries {
-        *by_level.entry(entry.level.clone()).or_insert(0) += 1;
+        *by_level.entry(entry.level).or_insert(0) += 1;
     }
 
     let by_level_sorted: Vec<(String, usize)> = by_level

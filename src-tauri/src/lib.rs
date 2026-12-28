@@ -1,3 +1,6 @@
+#![allow(dead_code)]
+#![allow(clippy::module_inception)]
+
 mod commands;
 mod core;
 mod db;

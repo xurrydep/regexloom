@@ -82,7 +82,10 @@ export function TextToolsPage() {
           />
         </div>
         <div className="flex flex-col gap-2">
-          <label htmlFor="text-tools-output" className="text-xs uppercase tracking-wider text-muted">
+          <label
+            htmlFor="text-tools-output"
+            className="text-xs uppercase tracking-wider text-muted"
+          >
             {t("output")}
           </label>
           <textarea
