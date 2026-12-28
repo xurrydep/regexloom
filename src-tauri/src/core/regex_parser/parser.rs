@@ -672,8 +672,12 @@ mod tests {
         // Root has one child: the sequence node
         let sequence = &parsed.root.children[0];
         assert_eq!(sequence.kind, "sequence");
-        // The sequence contains a group with alternation inside
-        let group = &sequence.children[0];
+        // The sequence starts with an anchor (^), then has the group, then another anchor ($)
+        // children[0] is the start anchor, children[1] is the group
+        let anchor = &sequence.children[0];
+        assert_eq!(anchor.kind, "anchor");
+        // The group contains the alternation inside
+        let group = &sequence.children[1];
         assert_eq!(group.kind, "group");
         assert_eq!(group.children.len(), 2);
         // First child is the alternation inside the group
