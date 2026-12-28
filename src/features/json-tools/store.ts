@@ -1,5 +1,4 @@
 import { create } from "zustand";
-import { type IpcError, normalizeIpcError } from "@/lib/ipc/regex";
 import {
   jsonFormat,
   jsonMinify,
@@ -7,6 +6,7 @@ import {
   jsonTree,
   type JsonTreeResult,
 } from "@/lib/ipc/json";
+import { type IpcError, normalizeIpcError } from "@/lib/ipc/regex";
 
 export type JsonAction = "format" | "minify" | "tree" | "toCsv";
 

@@ -1,4 +1,4 @@
-﻿use std::time::SystemTime;
+use std::time::SystemTime;
 
 use serde::{Deserialize, Serialize};
 
@@ -36,9 +36,10 @@ pub struct CronField {
 pub fn parse_cron(expr: &str) -> Result<CronExpression, CronError> {
     let parts: Vec<&str> = expr.split_whitespace().collect();
     if parts.len() != 5 {
-        return Err(CronError::InvalidFormat(
-            format!("Expected 5 fields, got {}", parts.len())
-        ));
+        return Err(CronError::InvalidFormat(format!(
+            "Expected 5 fields, got {}",
+            parts.len()
+        )));
     }
 
     Ok(CronExpression {
@@ -87,18 +88,18 @@ fn parse_field(expr: &str, min: i32, max: i32) -> Result<CronField, CronError> {
             let step_parts: Vec<&str> = part.split('/').collect();
             if step_parts.len() == 2 {
                 let base: i32 = step_parts[0].parse().unwrap_or(min);
-                let step: i32 = step_parts[1].parse().map_err(|_| {
-                    CronError::InvalidFormat(format!("Invalid step: {}", part))
-                })?;
+                let step: i32 = step_parts[1]
+                    .parse()
+                    .map_err(|_| CronError::InvalidFormat(format!("Invalid step: {}", part)))?;
                 for i in (base..=max).step_by(step as usize) {
                     values.push(i);
                 }
             }
         } else {
             // Single value
-            let val: i32 = part.parse().map_err(|_| {
-                CronError::InvalidFormat(format!("Invalid value: {}", part))
-            })?;
+            let val: i32 = part
+                .parse()
+                .map_err(|_| CronError::InvalidFormat(format!("Invalid value: {}", part)))?;
             if val >= min && val <= max {
                 values.push(val);
             }
@@ -113,7 +114,10 @@ fn parse_field(expr: &str, min: i32, max: i32) -> Result<CronField, CronError> {
         is_range: expr.contains('-'),
         is_step: expr.contains('/'),
         step_value: if expr.contains('/') {
-            expr.split('/').nth(1).and_then(|s| s.parse().ok()).unwrap_or(1)
+            expr.split('/')
+                .nth(1)
+                .and_then(|s| s.parse().ok())
+                .unwrap_or(1)
         } else {
             1
         },
@@ -128,7 +132,10 @@ mod tests {
     #[test]
     fn test_parse_minute() {
         let field = parse_field("*/5", 0, 59).expect("parse");
-        assert_eq!(field.values, vec![0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55]);
+        assert_eq!(
+            field.values,
+            vec![0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55]
+        );
         assert!(field.is_step);
     }
 

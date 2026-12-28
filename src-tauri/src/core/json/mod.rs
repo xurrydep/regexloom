@@ -1,4 +1,4 @@
-﻿use serde::{Deserialize, Serialize};
+use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 use crate::error::AppError;
@@ -97,11 +97,13 @@ pub struct JsonToCsvResult {
 pub fn json_format(request: &JsonFormatRequest) -> Result<JsonFormatResult, AppError> {
     let parsed: Value = match serde_json::from_str(&request.input) {
         Ok(v) => v,
-        Err(e) => return Ok(JsonFormatResult {
-            output: request.input.clone(),
-            is_valid: false,
-            error: Some(e.to_string()),
-        }),
+        Err(e) => {
+            return Ok(JsonFormatResult {
+                output: request.input.clone(),
+                is_valid: false,
+                error: Some(e.to_string()),
+            })
+        }
     };
 
     let output = if request.compact {
@@ -128,7 +130,10 @@ pub fn json_minify(request: &JsonMinifyRequest) -> Result<JsonMinifyResult, AppE
     let new_size = output.len();
     let chars_saved = original_size.saturating_sub(new_size);
 
-    Ok(JsonMinifyResult { output, chars_saved })
+    Ok(JsonMinifyResult {
+        output,
+        chars_saved,
+    })
 }
 
 pub fn json_tree(request: &JsonTreeRequest) -> Result<JsonTreeResult, AppError> {
@@ -148,7 +153,11 @@ pub fn json_tree(request: &JsonTreeRequest) -> Result<JsonTreeResult, AppError> 
 
 fn build_value(value: &Value, path: &str) -> (JsonTreeNode, usize, usize) {
     let depth = path.split('.').filter(|s| !s.is_empty()).count();
-    let key = if path.is_empty() { "root".to_owned() } else { path.to_owned() };
+    let key = if path.is_empty() {
+        "root".to_owned()
+    } else {
+        path.to_owned()
+    };
 
     match value {
         Value::Null => {
@@ -197,7 +206,11 @@ fn build_value(value: &Value, path: &str) -> (JsonTreeNode, usize, usize) {
             let mut max_d = depth;
 
             for (i, item) in arr.iter().enumerate() {
-                let item_path = if path.is_empty() { format!("[{}]", i) } else { format!("[{}]{}", i, path) };
+                let item_path = if path.is_empty() {
+                    format!("[{}]", i)
+                } else {
+                    format!("[{}]{}", i, path)
+                };
                 let (child, c_total, c_max) = build_value(item, &item_path);
                 children.push(child);
                 total += c_total;
@@ -223,7 +236,11 @@ fn build_value(value: &Value, path: &str) -> (JsonTreeNode, usize, usize) {
 
             for key in keys {
                 let value = &obj[key];
-                let child_path = if path.is_empty() { key.clone() } else { format!("{}.{}", path, key) };
+                let child_path = if path.is_empty() {
+                    key.clone()
+                } else {
+                    format!("{}.{}", path, key)
+                };
                 let (child, c_total, c_max) = build_value(value, &child_path);
                 children.push(child);
                 total += c_total;
@@ -266,7 +283,8 @@ pub fn json_to_csv(request: &JsonToCsvRequest) -> Result<JsonToCsvResult, AppErr
 
     // Write data rows
     for row in &rows[1..] {
-        let values: Vec<String> = row.values()
+        let values: Vec<String> = row
+            .values()
             .map(|v| {
                 if v.is_string() {
                     format!("\"{}\"", v)

@@ -1,5 +1,5 @@
 import { type TranslationKey, useTranslation } from "@/lib/i18n";
-import { type TextAction } from "@/lib/ipc/text";
+import type { TextAction } from "@/lib/ipc/text";
 import { useTextToolsStore } from "../store";
 
 const ACTION_LABELS: Record<TextAction, TranslationKey> = {

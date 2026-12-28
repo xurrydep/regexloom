@@ -1,5 +1,5 @@
 import { useTranslation } from "@/lib/i18n";
-import { type DiffGranularity, type DiffRowKind } from "@/lib/ipc/text";
+import type { DiffGranularity, DiffRowKind } from "@/lib/ipc/text";
 import { useTextDiffStore } from "../store";
 
 const GRANULARITIES: readonly DiffGranularity[] = ["line", "word", "char"];

@@ -1,4 +1,4 @@
-﻿use rusqlite::Connection;
+use rusqlite::Connection;
 use serde::{Deserialize, Serialize};
 
 use crate::error::AppError;
@@ -72,7 +72,13 @@ pub fn parse_sql(dialect: SqlDialect, sql: &str) -> Result<SqlStatement, AppErro
     let first_word = sql.split_whitespace().next().unwrap_or("").to_lowercase();
     match first_word.as_str() {
         "select" => Ok(SqlStatement::Select {
-            select: sql.get(7..).unwrap_or("").split_whitespace().next().unwrap_or("").to_owned(),
+            select: sql
+                .get(7..)
+                .unwrap_or("")
+                .split_whitespace()
+                .next()
+                .unwrap_or("")
+                .to_owned(),
             from: "".to_owned(),
             where_clause: None,
             order_by: None,
@@ -126,7 +132,9 @@ pub fn execute_query(conn: &Connection, sql: &str) -> Result<QueryResult, AppErr
                         rusqlite::types::ValueRef::Null => String::new(),
                         rusqlite::types::ValueRef::Integer(n) => n.to_string(),
                         rusqlite::types::ValueRef::Real(n) => n.to_string(),
-                        rusqlite::types::ValueRef::Text(t) => String::from_utf8_lossy(t).into_owned(),
+                        rusqlite::types::ValueRef::Text(t) => {
+                            String::from_utf8_lossy(t).into_owned()
+                        }
                         rusqlite::types::ValueRef::Blob(_) => String::new(),
                     })
                     .unwrap_or_default();

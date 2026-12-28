@@ -1,4 +1,4 @@
-﻿use serde::Deserialize;
+use serde::Deserialize;
 
 /// Claims extracted from a JWT token.
 #[derive(Debug, Clone, Deserialize, PartialEq)]
@@ -54,7 +54,8 @@ pub fn decode_jwt(token: &str) -> Result<JwtClaims, JwtError> {
     };
 
     // Base64 decode
-    let decoded = base64::engine::general_purpose::STANDARD.decode(padded)
+    let decoded = base64::engine::general_purpose::STANDARD
+        .decode(padded)
         .map_err(|_| JwtError::Invalid("Invalid base64 in payload".to_owned()))?;
 
     // Parse as JSON

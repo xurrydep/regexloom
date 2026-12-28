@@ -1,5 +1,6 @@
 import { type TranslationKey, useTranslation } from "@/lib/i18n";
-import { type JsonAction, useJsonToolsStore } from "../store";
+import { useJsonToolsStore } from "../store";
+import type { JsonAction } from "../store";
 
 const ACTION_LABELS: Record<JsonAction, TranslationKey> = {
   format: "jsonFormat",

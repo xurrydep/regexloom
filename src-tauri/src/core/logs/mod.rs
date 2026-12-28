@@ -1,4 +1,4 @@
-﻿use serde::{Deserialize, Serialize};
+use serde::{Deserialize, Serialize};
 
 use crate::error::AppError;
 
@@ -89,7 +89,12 @@ fn is_level_include(entry: &LogEntry, level_filter: &Option<LogLevel>) -> bool {
 pub fn log_parse_file(request: &LogFileRequest) -> Result<LogFileResult, AppError> {
     let content = match std::fs::read_to_string(&request.path) {
         Ok(c) => c,
-        Err(e) => return Err(AppError::Validation(format!("Failed to read log file: {}", e))),
+        Err(e) => {
+            return Err(AppError::Validation(format!(
+                "Failed to read log file: {}",
+                e
+            )))
+        }
     };
 
     let total_lines = content.lines().count();
@@ -139,13 +144,19 @@ pub fn log_filter_entries(entries: &[LogEntry], request: &LogFilterRequest) -> V
 
             // Pattern filter
             let pattern = &request.pattern;
-            let text_to_search = format!("{} {}", entry.message, entry.source.as_deref().unwrap_or(""));
+            let text_to_search = format!(
+                "{} {}",
+                entry.message,
+                entry.source.as_deref().unwrap_or("")
+            );
             if pattern.is_empty() {
                 return true;
             }
 
             if request.case_insensitive {
-                text_to_search.to_lowercase().contains(&pattern.to_lowercase())
+                text_to_search
+                    .to_lowercase()
+                    .contains(&pattern.to_lowercase())
             } else {
                 text_to_search.contains(pattern)
             }
@@ -167,17 +178,9 @@ pub fn log_stats(entries: &[LogEntry]) -> LogStats {
         .map(|(k, v)| (k.to_string(), v))
         .collect();
 
-    let earliest = entries
-        .iter()
-        .map(|e| &e.timestamp)
-        .min()
-        .cloned();
+    let earliest = entries.iter().map(|e| &e.timestamp).min().cloned();
 
-    let latest = entries
-        .iter()
-        .map(|e| &e.timestamp)
-        .max()
-        .cloned();
+    let latest = entries.iter().map(|e| &e.timestamp).max().cloned();
 
     LogStats {
         total_entries: total,

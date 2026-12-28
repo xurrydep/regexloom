@@ -1,4 +1,4 @@
-﻿use serde::{Deserialize, Serialize};
+use serde::{Deserialize, Serialize};
 use similar::{ChangeTag, TextDiff};
 
 use crate::error::AppError;
@@ -72,10 +72,7 @@ fn tokenize(input: &str, granularity: DiffGranularity) -> Vec<String> {
 
 fn normalize(token: &str, ignore_whitespace: bool, ignore_case: bool) -> String {
     let cleaned = if ignore_whitespace {
-        token
-            .split_whitespace()
-            .collect::<Vec<_>>()
-            .join(" ")
+        token.split_whitespace().collect::<Vec<_>>().join(" ")
     } else {
         token.to_owned()
     };
@@ -108,8 +105,12 @@ fn pair_rows(
                     kind: DiffRowKind::Equal,
                     left_line: old_index.map(|i| i + 1),
                     right_line: new_index.map(|i| i + 1),
-                    left_text: old_index.map(|i| left_tokens[i].clone()).unwrap_or_default(),
-                    right_text: new_index.map(|i| right_tokens[i].clone()).unwrap_or_default(),
+                    left_text: old_index
+                        .map(|i| left_tokens[i].clone())
+                        .unwrap_or_default(),
+                    right_text: new_index
+                        .map(|i| right_tokens[i].clone())
+                        .unwrap_or_default(),
                 });
                 unchanged += 1;
             }
@@ -118,7 +119,9 @@ fn pair_rows(
                     rows.push(deleted);
                     removed += 1;
                 }
-                let text = old_index.map(|i| left_tokens[i].clone()).unwrap_or_default();
+                let text = old_index
+                    .map(|i| left_tokens[i].clone())
+                    .unwrap_or_default();
                 pending_delete = Some(DiffRow {
                     kind: DiffRowKind::Delete,
                     left_line: old_index.map(|i| i + 1),
@@ -133,7 +136,9 @@ fn pair_rows(
                     left_line: None,
                     right_line: new_index.map(|i| i + 1),
                     left_text: String::new(),
-                    right_text: new_index.map(|i| right_tokens[i].clone()).unwrap_or_default(),
+                    right_text: new_index
+                        .map(|i| right_tokens[i].clone())
+                        .unwrap_or_default(),
                 };
                 if let Some(mut deleted) = pending_delete.take() {
                     deleted.kind = DiffRowKind::Replace;
@@ -181,7 +186,8 @@ pub fn compare(request: &DiffRequest) -> Result<DiffResult, AppError> {
         .iter_all_changes()
         .map(|change| (change.tag(), change.old_index(), change.new_index()))
         .collect();
-    let (rows, added, removed, unchanged, truncated) = pair_rows(&left_tokens, &right_tokens, &tags);
+    let (rows, added, removed, unchanged, truncated) =
+        pair_rows(&left_tokens, &right_tokens, &tags);
 
     let unified = TextDiff::from_lines(&request.left, &request.right)
         .unified_diff()
@@ -214,11 +220,17 @@ mod tests {
 
     #[test]
     fn detects_added_removed_and_replaced_lines() {
-        let result = compare(&request("alpha\nbeta\nold\ngamma", "alpha\nnew\ngamma\nextra"))
-            .expect("diff");
+        let result = compare(&request(
+            "alpha\nbeta\nold\ngamma",
+            "alpha\nnew\ngamma\nextra",
+        ))
+        .expect("diff");
         assert_eq!(result.added, 2);
         assert_eq!(result.removed, 2);
-        assert!(result.rows.iter().any(|row| row.kind == DiffRowKind::Replace));
+        assert!(result
+            .rows
+            .iter()
+            .any(|row| row.kind == DiffRowKind::Replace));
         assert!(result.unified.contains("--- left"));
         assert!(result.unified.contains("+++ right"));
         assert!(result.unified.contains("+extra"));
@@ -240,7 +252,10 @@ mod tests {
         let mut words = request("one two", "one three");
         words.granularity = DiffGranularity::Word;
         let word_result = compare(&words).expect("word diff");
-        assert!(word_result.rows.iter().any(|row| row.kind == DiffRowKind::Replace));
+        assert!(word_result
+            .rows
+            .iter()
+            .any(|row| row.kind == DiffRowKind::Replace));
 
         let mut chars = request("cat", "cart");
         chars.granularity = DiffGranularity::Char;

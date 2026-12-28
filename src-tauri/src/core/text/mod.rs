@@ -1,4 +1,4 @@
-﻿use base64::{engine::general_purpose::STANDARD, Engine as _};
+use base64::{engine::general_purpose::STANDARD, Engine as _};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
@@ -126,7 +126,9 @@ fn url_decode(input: &str) -> Result<String, AppError> {
     while index < bytes.len() {
         if bytes[index] == b'%' {
             if index + 2 >= bytes.len() {
-                return Err(AppError::Validation("Incomplete percent-encoding".to_owned()));
+                return Err(AppError::Validation(
+                    "Incomplete percent-encoding".to_owned(),
+                ));
             }
             let high = hex_value(bytes[index + 1])
                 .ok_or_else(|| AppError::Validation("Invalid percent-encoding".to_owned()))?;
@@ -203,15 +205,8 @@ fn transform(input: &str, action: TextAction) -> String {
     match action {
         TextAction::UpperCase => input.to_uppercase(),
         TextAction::LowerCase => input.to_lowercase(),
-        TextAction::TrimLines => input
-            .lines()
-            .map(str::trim)
-            .collect::<Vec<_>>()
-            .join("\n"),
-        TextAction::CollapseWhitespace => input
-            .split_whitespace()
-            .collect::<Vec<_>>()
-            .join(" "),
+        TextAction::TrimLines => input.lines().map(str::trim).collect::<Vec<_>>().join("\n"),
+        TextAction::CollapseWhitespace => input.split_whitespace().collect::<Vec<_>>().join(" "),
         TextAction::RemoveEmptyLines => input
             .lines()
             .filter(|line| !line.trim().is_empty())
@@ -332,8 +327,14 @@ mod tests {
         let encoded = run(TextAction::UrlEncode, "a b&c=ğŸ˜€");
         assert_eq!(encoded, "a%20b%26c%3D%F0%9F%98%80");
         assert_eq!(run(TextAction::UrlDecode, &encoded), "a b&c=ğŸ˜€");
-        assert_eq!(run(TextAction::HtmlEncode, "<a href=\"x\">&</a>"), "&lt;a href=&quot;x&quot;&gt;&amp;&lt;/a&gt;");
-        assert_eq!(run(TextAction::HtmlDecode, "&lt;a&gt;&#39;&#x1F600;"), "<a>'ğŸ˜€");
+        assert_eq!(
+            run(TextAction::HtmlEncode, "<a href=\"x\">&</a>"),
+            "&lt;a href=&quot;x&quot;&gt;&amp;&lt;/a&gt;"
+        );
+        assert_eq!(
+            run(TextAction::HtmlDecode, "&lt;a&gt;&#39;&#x1F600;"),
+            "<a>'ğŸ˜€"
+        );
     }
 
     #[test]
@@ -355,7 +356,10 @@ mod tests {
         assert_eq!(run(TextAction::ToCrLf, "a\r\nb\nc"), "a\r\nb\r\nc");
         assert_eq!(run(TextAction::ToLf, "a\r\nb\r\nc"), "a\nb\nc");
         let stats = text_stats("one two\nthree");
-        assert_eq!((stats.bytes, stats.chars, stats.words, stats.lines), (13, 13, 3, 2));
+        assert_eq!(
+            (stats.bytes, stats.chars, stats.words, stats.lines),
+            (13, 13, 3, 2)
+        );
     }
 
     #[test]
