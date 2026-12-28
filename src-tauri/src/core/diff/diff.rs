@@ -142,6 +142,7 @@ fn pair_rows(
                         .unwrap_or_default(),
                 };
                 if let Some(mut deleted) = pending_delete.take() {
+                    removed += 1;
                     deleted.kind = DiffRowKind::Replace;
                     deleted.right_line = inserted.right_line;
                     deleted.right_text = inserted.right_text;

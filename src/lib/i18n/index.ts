@@ -313,7 +313,7 @@ export function setLanguage(language: "en" | "tr"): Promise<unknown> {
 export function useTranslation() {
   const { t, i18n } = useI18nTranslation();
   return {
-    t: (key: TranslationKey) => t(key),
+    t: (key: TranslationKey, options?: Record<string, string | number>) => t(key, options),
     language: i18n.language === "tr" ? ("tr" as const) : ("en" as const),
     setLanguage,
   };

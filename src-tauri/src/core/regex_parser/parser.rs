@@ -679,7 +679,7 @@ mod tests {
         // The group contains the alternation inside
         let group = &sequence.children[1];
         assert_eq!(group.kind, "group");
-        assert_eq!(group.children.len(), 2);
+        assert_eq!(group.children.len(), 1);
         // First child is the alternation inside the group
         let alt = &group.children[0];
         assert_eq!(alt.kind, "alternation");

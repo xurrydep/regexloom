@@ -324,16 +324,17 @@ mod tests {
 
     #[test]
     fn url_and_html_codecs_round_trip() {
-        let encoded = run(TextAction::UrlEncode, "a b&c=ğŸ˜€");
+        let input = "a b&c=\u{1F600}";
+        let encoded = run(TextAction::UrlEncode, input);
         assert_eq!(encoded, "a%20b%26c%3D%F0%9F%98%80");
-        assert_eq!(run(TextAction::UrlDecode, &encoded), "a b&c=ğŸ˜€");
+        assert_eq!(run(TextAction::UrlDecode, &encoded), input);
         assert_eq!(
             run(TextAction::HtmlEncode, "<a href=\"x\">&</a>"),
             "&lt;a href=&quot;x&quot;&gt;&amp;&lt;/a&gt;"
         );
         assert_eq!(
             run(TextAction::HtmlDecode, "&lt;a&gt;&#39;&#x1F600;"),
-            "<a>'ğŸ˜€"
+            "<a>'\u{1F600}"
         );
     }
 
@@ -364,7 +365,7 @@ mod tests {
 
     #[test]
     fn unicode_inspector_reports_codepoints_and_utf8() {
-        let result = unicode_inspect("AğŸ˜€").expect("inspect");
+        let result = unicode_inspect("A\u{1F600}").expect("inspect");
         assert_eq!(result.total_chars, 2);
         assert_eq!(result.items[0].code_point, "U+0041");
         assert_eq!(result.items[1].code_point, "U+1F600");

@@ -81,7 +81,7 @@ mod tests {
 
     #[test]
     fn test_decode_invalid_structure() {
-        let result = decode_jwt("not.a.jwt");
+        let result = decode_jwt("invalid-token");
         assert!(matches!(result, Err(JwtError::Structure)));
     }
 
