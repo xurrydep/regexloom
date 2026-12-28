@@ -4,6 +4,7 @@ use crate::core::library::{
     delete_saved, insert_saved, list_saved, BuiltinPattern, SavePatternRequest, SavedPattern,
     BUILTIN_PATTERNS,
 };
+use crate::core::text::{TextProcessRequest, TextProcessResult};
 use crate::error::AppError;
 use crate::state::AppState;
 
@@ -31,4 +32,9 @@ pub fn save_pattern(
 pub fn delete_pattern(state: State<'_, AppState>, id: i64) -> Result<(), AppError> {
     let db = state.db()?;
     delete_saved(&db, id)
+}
+
+#[command]
+pub fn text_process(request: TextProcessRequest) -> Result<TextProcessResult, AppError> {
+    crate::core::text::process(&request)
 }

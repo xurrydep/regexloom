@@ -1,6 +1,10 @@
+import { JsonToolsPage } from "@/features/json-tools";
+import { LogAnalyzerPage } from "@/features/log-analyzer";
 import { PatternLibraryDetails, PatternLibraryPage } from "@/features/pattern-library";
 import { MatchStepsPanel, RegexDebuggerPage } from "@/features/regex-debugger";
 import { MatchDetails, RegexTesterPage } from "@/features/regex-tester";
+import { TextDiffPage } from "@/features/text-diff";
+import { TextToolsPage } from "@/features/text-tools";
 import { useTranslation } from "@/lib/i18n";
 import { useAppStore } from "@/lib/store/appStore";
 import type { ModuleKey } from "./modules";
@@ -10,6 +14,10 @@ const IMPLEMENTED_MODULES: ReadonlySet<ModuleKey> = new Set([
   "regex-tester",
   "regex-debugger",
   "pattern-library",
+  "text-diff",
+  "text-tools",
+  "json-tools",
+  "log-analyzer",
 ]);
 
 export function Shell() {
@@ -86,6 +94,10 @@ export function Shell() {
           {activeModule === "regex-tester" && <RegexTesterPage />}
           {activeModule === "regex-debugger" && <RegexDebuggerPage />}
           {activeModule === "pattern-library" && <PatternLibraryPage />}
+          {activeModule === "text-diff" && <TextDiffPage />}
+          {activeModule === "text-tools" && <TextToolsPage />}
+          {activeModule === "json-tools" && <JsonToolsPage />}
+          {activeModule === "log-analyzer" && <LogAnalyzerPage />}
           {!ready && (
             <>
               <h1 className="text-xl font-semibold">
