@@ -7,9 +7,10 @@ use crate::error::AppError;
 pub const MAX_DIFF_BYTES: usize = 2_000_000;
 const MAX_DIFF_ROWS: usize = 20_000;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum DiffGranularity {
+    #[default]
     Line,
     Word,
     Char,
@@ -181,7 +182,9 @@ pub fn compare(request: &DiffRequest) -> Result<DiffResult, AppError> {
         .map(|token| normalize(token, request.ignore_whitespace, request.ignore_case))
         .collect();
 
-    let diff = TextDiff::from_slices(&left_norm, &right_norm);
+    let left_refs: Vec<&str> = left_norm.iter().map(String::as_str).collect();
+    let right_refs: Vec<&str> = right_norm.iter().map(String::as_str).collect();
+    let diff = TextDiff::from_slices(&left_refs, &right_refs);
     let tags: Vec<(ChangeTag, Option<usize>, Option<usize>)> = diff
         .iter_all_changes()
         .map(|change| (change.tag(), change.old_index(), change.new_index()))

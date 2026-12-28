@@ -53,7 +53,7 @@ pub fn parse_cron(expr: &str) -> Result<CronExpression, CronError> {
 
 /// Calculate the next run time after a given reference time.
 pub fn next_run(expr: &str, from: std::time::SystemTime) -> Result<SystemTime, CronError> {
-    let cron = parse_cron(expr)?;
+    let _ = parse_cron(expr)?;
     // Simplified: just return the reference time for now
     Ok(from)
 }
@@ -127,7 +127,6 @@ fn parse_field(expr: &str, min: i32, max: i32) -> Result<CronField, CronError> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::time::Duration;
 
     #[test]
     fn test_parse_minute() {

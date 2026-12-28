@@ -84,7 +84,7 @@ pub fn text_stats(input: &str) -> TextStats {
         } else {
             input.lines().count()
         },
-        whitespace: input.chars().filter(char::is_whitespace).count(),
+        whitespace: input.chars().filter(|ch| ch.is_whitespace()).count(),
     }
 }
 

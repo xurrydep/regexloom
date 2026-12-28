@@ -1,6 +1,6 @@
 use tauri::command;
 
-use crate::core::diff::diff::{DiffRequest, DiffResult};
+use crate::core::diff::{DiffRequest, DiffResult};
 use crate::core::json::{
     JsonFormatRequest, JsonFormatResult, JsonMinifyRequest, JsonMinifyResult, JsonToCsvRequest,
     JsonToCsvResult, JsonTreeRequest, JsonTreeResult,
@@ -22,7 +22,7 @@ pub fn regex_test(request: RegexTestRequest) -> Result<RegexTestResult, AppError
 
 #[command]
 pub fn text_diff(request: DiffRequest) -> Result<DiffResult, AppError> {
-    crate::core::diff::diff::compare(&request)
+    crate::core::diff::compare(&request)
 }
 
 #[command]

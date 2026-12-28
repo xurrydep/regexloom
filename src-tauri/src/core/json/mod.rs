@@ -142,7 +142,7 @@ pub fn json_tree(request: &JsonTreeRequest) -> Result<JsonTreeResult, AppError> 
         Err(e) => return Err(AppError::Validation(format!("Invalid JSON: {}", e))),
     };
 
-    let (root, total_nodes, max_depth) = build_tree(&parsed, "");
+    let (root, total_nodes, max_depth) = build_value(&parsed, "");
 
     Ok(JsonTreeResult {
         root,
@@ -265,7 +265,7 @@ pub fn json_to_csv(request: &JsonToCsvRequest) -> Result<JsonToCsvResult, AppErr
         Err(e) => return Err(AppError::Validation(format!("Invalid JSON: {}", e))),
     };
 
-    let rows = extract_rows_for_csv(&parsed, request.sep);
+    let rows = extract_rows_for_csv(&parsed);
     let mut output = String::new();
 
     if rows.is_empty() {
@@ -276,24 +276,28 @@ pub fn json_to_csv(request: &JsonToCsvRequest) -> Result<JsonToCsvResult, AppErr
         });
     }
 
-    // Write header
-    let headers: Vec<String> = rows[0].keys().cloned().collect();
-    output.push_str(&headers.join(request.sep));
+    let mut headers: Vec<String> = rows
+        .iter()
+        .flat_map(|row| row.keys().cloned())
+        .collect::<std::collections::BTreeSet<_>>()
+        .into_iter()
+        .collect();
+    if headers.is_empty() {
+        headers.push("value".to_owned());
+    }
+    output.push_str(&headers.join(&request.sep.to_string()));
     output.push('\n');
 
-    // Write data rows
-    for row in &rows[1..] {
-        let values: Vec<String> = row
-            .values()
-            .map(|v| {
-                if v.is_string() {
-                    format!("\"{}\"", v)
-                } else {
-                    v.to_string()
-                }
+    for row in &rows {
+        let values: Vec<String> = headers
+            .iter()
+            .map(|key| match row.get(key) {
+                Some(Value::String(text)) => format!("\"{}\"", text.replace('"', "\"\"")),
+                Some(value) => value.to_string(),
+                None => String::new(),
             })
             .collect();
-        output.push_str(&values.join(request.sep));
+        output.push_str(&values.join(&request.sep.to_string()));
         output.push('\n');
     }
 
@@ -304,33 +308,30 @@ pub fn json_to_csv(request: &JsonToCsvRequest) -> Result<JsonToCsvResult, AppErr
     })
 }
 
-fn extract_rows_for_csv(value: &Value, sep: char) -> Vec<Value> {
+fn extract_rows_for_csv(value: &Value) -> Vec<serde_json::Map<String, Value>> {
     let mut rows = Vec::new();
-    extract_rows_recursive(value, sep, &mut rows);
+    extract_rows_recursive(value, &mut rows);
     rows
 }
 
-fn extract_rows_recursive(value: &Value, sep: char, rows: &mut Vec<Value>) {
+fn extract_rows_recursive(value: &Value, rows: &mut Vec<serde_json::Map<String, Value>>) {
     match value {
         Value::Object(obj) => {
-            let mut flat = serde_json::Map::new();
-            for (k, v) in obj {
-                flat.insert(k.clone(), v.clone());
-            }
-            rows.push(Value::Object(flat));
-
-            for v in obj.values() {
-                extract_rows_recursive(v, sep, rows);
+            rows.push(obj.clone());
+            for item in obj.values() {
+                extract_rows_recursive(item, rows);
             }
         }
         Value::Array(arr) => {
             for item in arr {
-                extract_rows_recursive(item, sep, rows);
+                extract_rows_recursive(item, rows);
             }
         }
-        _ => {
-            // leaf value - add as a row
-            rows.push(value.clone());
+        Value::Null => rows.push(serde_json::Map::new()),
+        leaf => {
+            let mut row = serde_json::Map::new();
+            row.insert("value".to_owned(), leaf.clone());
+            rows.push(row);
         }
     }
 }

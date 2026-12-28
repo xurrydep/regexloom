@@ -1,11 +1,5 @@
 import { create } from "zustand";
-import {
-  jsonFormat,
-  jsonMinify,
-  jsonToCsv,
-  jsonTree,
-  type JsonTreeResult,
-} from "@/lib/ipc/json";
+import { type JsonTreeResult, jsonFormat, jsonMinify, jsonToCsv, jsonTree } from "@/lib/ipc/json";
 import { type IpcError, normalizeIpcError } from "@/lib/ipc/regex";
 
 export type JsonAction = "format" | "minify" | "tree" | "toCsv";
@@ -57,7 +51,12 @@ export const useJsonToolsStore = create<JsonToolsState>()((set, get) => ({
         }
         case "minify": {
           const result = await jsonMinify({ input });
-          set({ output: result.output, meta: String(result.charsSaved), tree: null, running: false });
+          set({
+            output: result.output,
+            meta: String(result.charsSaved),
+            tree: null,
+            running: false,
+          });
           return;
         }
         case "tree": {
@@ -72,7 +71,12 @@ export const useJsonToolsStore = create<JsonToolsState>()((set, get) => ({
         }
         case "toCsv": {
           const result = await jsonToCsv({ input });
-          set({ output: result.output, meta: `${result.rows}/${result.cols}`, tree: null, running: false });
+          set({
+            output: result.output,
+            meta: `${result.rows}/${result.cols}`,
+            tree: null,
+            running: false,
+          });
           return;
         }
       }

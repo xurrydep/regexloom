@@ -1,3 +1,4 @@
+use base64::Engine as _;
 use serde::Deserialize;
 
 /// Claims extracted from a JWT token.

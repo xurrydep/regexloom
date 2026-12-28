@@ -4,7 +4,7 @@ use crate::error::AppError;
 
 pub const MAX_LOG_BYTES: usize = 10_000_000;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum LogLevel {
     Debug,
@@ -26,7 +26,7 @@ impl std::fmt::Display for LogLevel {
     }
 }
 
-#[derive(Debug, Clone, Deserialize)]
+#[derive(Debug, Clone, Deserialize, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct LogEntry {
     pub timestamp: String,
@@ -136,10 +136,8 @@ pub fn log_filter_entries(entries: &[LogEntry], request: &LogFilterRequest) -> V
         .iter()
         .filter(|entry| {
             // Level filter
-            if let Some(level) = &request.level_filter {
-                if !is_level_include(entry, level) {
-                    return false;
-                }
+            if !is_level_include(entry, &request.level_filter) {
+                return false;
             }
 
             // Pattern filter

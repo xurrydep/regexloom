@@ -1,6 +1,6 @@
 import { type TranslationKey, useTranslation } from "@/lib/i18n";
-import { useLogAnalyzerStore } from "../store";
 import type { LevelFilter } from "../store";
+import { useLogAnalyzerStore } from "../store";
 
 const FILTERS: readonly LevelFilter[] = ["all", "debug", "info", "warning", "error", "critical"];
 
